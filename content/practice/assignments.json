@@ -1,0 +1,86 @@
+[
+  {
+    "id": "hr-schema",
+    "title": "Design an HR database",
+    "difficulty": "beginner",
+    "scenario": "A 200-person IT services company in Pune wants to replace its Excel sheets with a database for employees, departments, managers and salary history.",
+    "deliverables": [
+      "An ER diagram with employees, departments and salary_history",
+      "CREATE TABLE scripts with named primary keys, foreign keys and CHECK constraints",
+      "At least 10 realistic sample rows per table",
+      "Queries: headcount per department, each employee's manager, latest salary per employee"
+    ],
+    "checklist": [
+      "Every table has a primary key",
+      "manager_id references employees.emp_id (self-referencing foreign key)",
+      "Salary columns use DECIMAL(p,s), not FLOAT",
+      "Foreign key columns are indexed",
+      "Department names are stored once, in departments (3NF)",
+      "Latest salary uses ROW_NUMBER() or MAX with a join — not hard-coded dates"
+    ],
+    "topics": ["sql/sql-fundamentals/ddl-data-definition-language", "sql/sql-for-data-engineering/data-modeling", "sql/intermediate-sql/joins"]
+  },
+  {
+    "id": "sales-report",
+    "title": "Monthly sales dashboard queries",
+    "difficulty": "intermediate",
+    "scenario": "An e-commerce startup in Bengaluru needs the SQL behind its monthly sales dashboard.",
+    "deliverables": [
+      "Tables: customers, products, categories, orders, order_items",
+      "Monthly revenue with month-over-month growth %",
+      "Top 3 products per category by revenue",
+      "Customers with no order in the last 90 days"
+    ],
+    "checklist": [
+      "Growth % uses LAG() and NULLIF to avoid divide-by-zero",
+      "Top 3 per category uses DENSE_RANK() with PARTITION BY",
+      "Inactive customers use NOT EXISTS, not NOT IN",
+      "Date filters are half-open ranges (>= start AND < next)",
+      "Revenue is SUM(quantity * unit_price) from order_items, not a stored total",
+      "Queries are checked against a hand-calculated month"
+    ],
+    "topics": ["sql/advanced-sql/window-functions", "sql/intermediate-sql/aggregation", "sql/advanced-sql/subqueries"]
+  },
+  {
+    "id": "bank-transfer-proc",
+    "title": "Safe fund-transfer procedure",
+    "difficulty": "advanced",
+    "scenario": "A cooperative bank needs a stored procedure that moves money between two accounts without ever losing or creating money.",
+    "deliverables": [
+      "accounts table with a CHECK (balance >= 0) constraint",
+      "transfer_funds procedure (in your main database) with amount validation",
+      "An audit table filled by a trigger on balance changes",
+      "A test script: normal transfer, insufficient balance, invalid amount"
+    ],
+    "checklist": [
+      "Both UPDATEs run inside one transaction",
+      "Any error rolls back everything (TRY/CATCH + XACT_ABORT or EXCEPTION)",
+      "The two account rows are locked in a fixed order to avoid deadlocks",
+      "Amount <= 0 raises a clear error",
+      "The audit trigger handles multi-row updates",
+      "The total of all balances is the same before and after every test"
+    ],
+    "topics": ["sql/advanced-sql/stored-procedures", "sql/advanced-sql/transactions", "sql/advanced-sql/triggers"]
+  },
+  {
+    "id": "card-fraud-analysis",
+    "title": "Credit card fraud signals",
+    "difficulty": "advanced",
+    "scenario": "The fraud team of a card issuer wants SQL rules that flag suspicious transactions for review.",
+    "deliverables": [
+      "transactions table with card_id, txn_ts, amount, merchant, city, country",
+      "Spike rule: amount more than 5× the card's average of the previous 10 transactions",
+      "Impossible travel: same card in two countries within 2 hours (self-join)",
+      "Rolling 3-month spend per card",
+      "An index design note with the execution plan before and after"
+    ],
+    "checklist": [
+      "The baseline window excludes the current row (ROWS BETWEEN 10 PRECEDING AND 1 PRECEDING)",
+      "The self-join has a time bound so it does not compare every pair",
+      "Months with no spend still appear (calendar join)",
+      "An index on (card_id, txn_ts) is created and shown in the plan",
+      "False positives are discussed (for example a planned foreign trip)"
+    ],
+    "topics": ["sql/advanced-sql/window-functions", "sql/intermediate-sql/joins", "sql/sql-for-data-engineering/performance-optimization"]
+  }
+]

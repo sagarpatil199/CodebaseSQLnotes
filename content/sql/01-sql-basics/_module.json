@@ -1,0 +1,8 @@
+{
+  "title": "SQL Basics",
+  "order": 1,
+  "introMarkdown": "",
+  "description": "Databases, DBMS, SQL categories, syntax rules and the tools you will use every day.",
+  "icon": "database",
+  "difficulty": "beginner"
+}

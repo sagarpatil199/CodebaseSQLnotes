@@ -1,0 +1,7 @@
+{
+  "title": "Project: Credit Card System",
+  "order": 9,
+  "description": "Build a bank's credit card and fraud-detection database end to end, with every query runnable in your browser.",
+  "icon": "credit-card",
+  "difficulty": "advanced"
+}

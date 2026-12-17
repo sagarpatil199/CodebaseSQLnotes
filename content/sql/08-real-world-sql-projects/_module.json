@@ -1,0 +1,8 @@
+{
+  "title": "Real-World SQL Projects",
+  "order": 8,
+  "introMarkdown": "Each project should include: an ER diagram, CREATE TABLE scripts with named constraints and indexes, realistic sample data, and a set of business questions answered with SQL.",
+  "description": "Four portfolio projects with tables and business questions to answer in SQL.",
+  "icon": "briefcase",
+  "difficulty": "intermediate"
+}

@@ -1,0 +1,8 @@
+{
+  "title": "SQL Fundamentals",
+  "order": 2,
+  "introMarkdown": ":::note\nSample table used throughout this module:\n:::\n\n```sql\nCREATE TABLE employees (\n    emp_id      INT           NOT NULL,\n    name        VARCHAR(50)   NOT NULL,\n    department  VARCHAR(50),\n    salary      DECIMAL(10,2),\n    hire_date   DATE,\n    email       VARCHAR(100),\n    CONSTRAINT pk_employees PRIMARY KEY (emp_id),\n    CONSTRAINT uq_employees_email UNIQUE (email)\n);\n```\n\n:::output\n| emp_id | name | department | salary | hire_date |\n|---|---|---|---|---|\n| 1 | Aarav | IT | 52000 | 2023-04-10 |\n| 2 | Priya | HR | 45000 | 2022-11-01 |\n| 3 | Rohan | IT | 60000 | 2024-01-15 |\n| 4 | Sneha | Finance | 58000 | 2021-07-20 |\n| 5 | Kavya | NULL | 48000 | 2025-02-03 |\n:::",
+  "description": "Create tables, change data safely and query it with SELECT, WHERE, ORDER BY and TOP/LIMIT/FETCH.",
+  "icon": "table",
+  "difficulty": "beginner"
+}

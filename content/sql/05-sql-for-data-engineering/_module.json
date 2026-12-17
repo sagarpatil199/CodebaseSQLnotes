@@ -1,0 +1,8 @@
+{
+  "title": "SQL for Data Engineering",
+  "order": 5,
+  "introMarkdown": "",
+  "description": "Data modeling, normalization, ETL pipelines and performance tuning with indexes and plans.",
+  "icon": "workflow",
+  "difficulty": "advanced"
+}

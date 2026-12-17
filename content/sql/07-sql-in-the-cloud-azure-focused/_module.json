@@ -1,0 +1,8 @@
+{
+  "title": "SQL in the Cloud (Azure-Focused)",
+  "order": 7,
+  "introMarkdown": "",
+  "description": "Azure SQL Database, Synapse SQL pools and Databricks SQL on the lakehouse.",
+  "icon": "cloud",
+  "difficulty": "intermediate"
+}

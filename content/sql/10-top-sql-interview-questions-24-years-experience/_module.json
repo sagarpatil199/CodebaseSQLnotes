@@ -1,0 +1,8 @@
+{
+  "title": "Top SQL Interview Questions (2–4 Years Experience)",
+  "order": 10,
+  "introMarkdown": "These are the query and theory questions asked most often in Indian IT interviews — service companies (TCS, Infosys, Wipro, HCLTech, Tech Mahindra, Cognizant, Accenture, Capgemini, LTIMindtree), banking and fintech firms, and product companies. Write every query yourself before reading the answer.\n\n:::note\nSample table for this module (results shown are from running the queries in PostgreSQL):\n:::\n\n```sql\nCREATE TABLE emp (\n    emp_id     INT PRIMARY KEY,\n    name       VARCHAR(50),\n    department VARCHAR(50),\n    salary     DECIMAL(10,2),\n    manager_id INT,\n    hire_date  DATE,\n    gender     CHAR(1)\n);\n```\n\n:::output\n| emp_id | name | department | salary | manager_id | hire_date | gender |\n|---|---|---|---|---|---|---|\n| 1 | Ravi | Management | 150000 | NULL | 2018-03-01 | M |\n| 2 | Aarav | IT | 90000 | 1 | 2020-06-15 | M |\n| 3 | Priya | HR | 60000 | 1 | 2021-01-10 | F |\n| 4 | Rohan | IT | 75000 | 2 | 2022-08-01 | M |\n| 5 | Sneha | IT | 90000 | 2 | 2023-02-20 | F |\n| 6 | Kavya | Finance | 70000 | 1 | 2024-11-05 | F |\n| 7 | Imran | Finance | 95000 | 6 | 2026-09-01 | M |\n| 8 | Neha | HR | 55000 | 3 | 2026-10-12 | F |\n:::",
+  "description": "The query and theory questions asked most often in Indian IT interviews.",
+  "icon": "message-circle-question",
+  "difficulty": "intermediate"
+}

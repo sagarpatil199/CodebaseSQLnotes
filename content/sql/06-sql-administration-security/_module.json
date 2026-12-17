@@ -1,0 +1,8 @@
+{
+  "title": "SQL Administration & Security",
+  "order": 6,
+  "introMarkdown": "",
+  "description": "Users and roles, SQL injection, encryption, backup and restore strategies.",
+  "icon": "shield",
+  "difficulty": "intermediate"
+}

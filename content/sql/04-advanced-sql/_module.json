@@ -1,0 +1,8 @@
+{
+  "title": "Advanced SQL",
+  "order": 4,
+  "introMarkdown": "",
+  "description": "Subqueries, CTEs, window functions, procedures, functions, triggers, transactions and more.",
+  "icon": "layers",
+  "difficulty": "advanced"
+}

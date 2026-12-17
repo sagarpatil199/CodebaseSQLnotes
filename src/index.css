@@ -1,0 +1,262 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/jetbrains-mono';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ------------------------------------------------------------------ design tokens */
+:root {
+  --bg: #f6f6f2;
+  --surface: #ffffff;
+  --surface-2: #f0f0ea;
+  --surface-3: #e8e8e1;
+  --border: #e2e2da;
+  --border-strong: #cfcfc6;
+  --text: #15171b;
+  --text-2: #464b54;
+  --text-3: #767c86;
+  --accent: #0f9d8a;
+  --accent-ink: #0a6b5e;
+  --accent-soft: #e2f3ef;
+  --on-accent: #ffffff;
+  --amber: #c47f00;
+  --amber-ink: #8a5900;
+  --amber-soft: #fbf0d9;
+  --rose: #d4405a;
+  --rose-ink: #a32a40;
+  --rose-soft: #fbe8eb;
+  --violet: #6552cc;
+  --violet-ink: #4a3aa3;
+  --violet-soft: #eeebfb;
+  --blue: #2c6bd8;
+  --blue-ink: #1d4fa6;
+  --blue-soft: #e6eefb;
+  --code-bg: #ffffff;
+  --code-head: #fafaf8;
+  --code-text: #1f2328;
+  --code-muted: #8b929c;
+  --code-line: rgb(20 22 26 / 0.08);
+  --code-hover: rgb(20 22 26 / 0.05);
+  --shadow-sm: 0 1px 2px rgb(20 22 26 / 0.05);
+  --shadow-md: 0 1px 2px rgb(20 22 26 / 0.04), 0 6px 20px -6px rgb(20 22 26 / 0.1);
+  --shadow-lg: 0 2px 4px rgb(20 22 26 / 0.04), 0 18px 48px -12px rgb(20 22 26 / 0.18);
+  color-scheme: light;
+}
+.dark {
+  --bg: #0b0d11;
+  --surface: #12151b;
+  --surface-2: #181c24;
+  --surface-3: #20252f;
+  --border: #252a34;
+  --border-strong: #353b47;
+  --text: #eceef1;
+  --text-2: #b5bac3;
+  --text-3: #7d8491;
+  --accent: #2ccdb2;
+  --accent-ink: #6be3cf;
+  --accent-soft: #0f2b28;
+  --on-accent: #06201c;
+  --amber: #f0b03e;
+  --amber-ink: #f7c873;
+  --amber-soft: #2c2412;
+  --rose: #f0697f;
+  --rose-ink: #f799a8;
+  --rose-soft: #2e1519;
+  --violet: #9d8cf2;
+  --violet-ink: #bdb1f7;
+  --violet-soft: #1f1a36;
+  --blue: #6b9bef;
+  --blue-ink: #9cbdf5;
+  --blue-soft: #14213a;
+  --code-bg: #0a0c0f;
+  --code-head: #0e1115;
+  --code-text: #e4e6ea;
+  --code-muted: #6b727d;
+  --code-line: rgb(255 255 255 / 0.06);
+  --code-hover: rgb(255 255 255 / 0.07);
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.3);
+  --shadow-md: 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 24px -8px rgb(0 0 0 / 0.5);
+  --shadow-lg: 0 2px 4px rgb(0 0 0 / 0.3), 0 20px 50px -12px rgb(0 0 0 / 0.6);
+  color-scheme: dark;
+}
+
+/* ------------------------------------------------------------------ bank theme
+   Applied ONLY to the credit card project lessons (TopicPage adds .bank-theme).
+   The rest of the site keeps the tokens above. */
+.bank-theme {
+  --bg: #f4f6fa;
+  --surface: #ffffff;
+  --surface-2: #eef1f7;
+  --surface-3: #e2e7f0;
+  --border: #dce2ec;
+  --border-strong: #c3ccda;
+  --text: #0b1f3a;
+  --text-2: #3a4a63;
+  --text-3: #6a7890;
+  --accent: #c99a2e;
+  --accent-ink: #8a6413;
+  --accent-soft: #f8f0dc;
+  --on-accent: #0b1f3a;
+  --navy: #0b1f3a;
+  --navy-2: #163764;
+  --code-head: #f8f9fc;
+  --code-line: rgb(11 31 58 / 0.08);
+}
+.dark .bank-theme {
+  --bg: #07101e;
+  --surface: #0d1829;
+  --surface-2: #132139;
+  --surface-3: #1a2b47;
+  --border: #1d2d48;
+  --border-strong: #2c4063;
+  --text: #eef2f8;
+  --text-2: #b6c2d6;
+  --text-3: #8090aa;
+  --accent: #e2b85c;
+  --accent-ink: #eccb7d;
+  --accent-soft: #2a2212;
+  --on-accent: #0b1f3a;
+  --navy: #0a1a33;
+  --navy-2: #12294d;
+  --code-bg: #081222;
+  --code-head: #0b1729;
+}
+/* the navy band at the top of each project lesson */
+.bank-band {
+  --text: #ffffff;
+  --text-2: #d7dfeb;
+  --text-3: #9fb0c9;
+  --surface: rgb(255 255 255 / 0.07);
+  --surface-2: rgb(255 255 255 / 0.1);
+  --surface-3: rgb(255 255 255 / 0.14);
+  --border: rgb(255 255 255 / 0.14);
+  --border-strong: rgb(255 255 255 / 0.26);
+  --accent-ink: #ecc976;
+  --accent-soft: rgb(226 184 92 / 0.16);
+  --violet-ink: #cfc6ff;
+}
+
+@theme inline {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-line: var(--border);
+  --color-line-strong: var(--border-strong);
+  --color-ink: var(--text);
+  --color-ink-2: var(--text-2);
+  --color-ink-3: var(--text-3);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --color-on-accent: var(--on-accent);
+  --color-navy: var(--navy);
+  --color-navy-2: var(--navy-2);
+  --color-amber: var(--amber);
+  --color-amber-ink: var(--amber-ink);
+  --color-amber-soft: var(--amber-soft);
+  --color-rose: var(--rose);
+  --color-rose-ink: var(--rose-ink);
+  --color-rose-soft: var(--rose-soft);
+  --color-violet: var(--violet);
+  --color-violet-ink: var(--violet-ink);
+  --color-violet-soft: var(--violet-soft);
+  --color-blue: var(--blue);
+  --color-blue-ink: var(--blue-ink);
+  --color-blue-soft: var(--blue-soft);
+  --color-code: var(--code-bg);
+  --color-code-text: var(--code-text);
+  --color-code-head: var(--code-head);
+  --color-code-muted: var(--code-muted);
+  --color-code-line: var(--code-line);
+  --color-code-hover: var(--code-hover);
+  --shadow-soft: var(--shadow-sm);
+  --shadow-card: var(--shadow-md);
+  --shadow-float: var(--shadow-lg);
+}
+
+/* ------------------------------------------------------------------ base */
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 88px; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-feature-settings: 'cv11', 'ss01', 'ss03';
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+::selection { background: color-mix(in srgb, var(--accent) 28%, transparent); }
+@layer base { :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; } }
+* { scrollbar-width: thin; scrollbar-color: var(--border-strong) transparent; }
+
+.mono { font-family: var(--font-mono); font-feature-settings: 'zero' 1, 'calt' 0; }
+
+/* subtle paper grain for the hero */
+.grid-bg {
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--text) 5%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--text) 5%, transparent) 1px, transparent 1px);
+  background-size: 28px 28px;
+  mask-image: radial-gradient(ellipse at 70% 30%, black 0%, transparent 70%);
+}
+
+/* ------------------------------------------------------------------ prose (rendered lessons) */
+.prose-lesson { font-size: 1.0125rem; line-height: 1.75; color: var(--text-2); }
+.prose-lesson p { margin: 0.9rem 0; }
+.prose-lesson strong { color: var(--text); font-weight: 620; }
+.prose-lesson a { color: var(--accent-ink); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent); }
+.prose-lesson h2 a, .prose-lesson h3 a { color: inherit; text-decoration: none; }
+.prose-lesson :not(pre) > code, .inline-code {
+  font-family: var(--font-mono); font-size: 0.86em; padding: 0.1em 0.38em; border-radius: 6px;
+  background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
+}
+.prose-lesson ul, .prose-lesson ol { margin: 0.75rem 0 1rem; padding-left: 1.3rem; }
+.prose-lesson ul { list-style: none; padding-left: 0.2rem; }
+.prose-lesson ul > li { position: relative; padding-left: 1.35rem; margin: 0.38rem 0; }
+.prose-lesson ul > li::before {
+  content: ''; position: absolute; left: 0.25rem; top: 0.72em; width: 6px; height: 6px; border-radius: 2px;
+  background: color-mix(in srgb, var(--accent) 70%, transparent); transform: rotate(45deg);
+}
+.prose-lesson ol { list-style: decimal; }
+.prose-lesson ol > li { margin: 0.38rem 0; padding-left: 0.3rem; }
+.prose-lesson ol > li::marker { color: var(--accent-ink); font-weight: 600; font-size: 0.9em; }
+
+/* ------------------------------------------------------------------ syntax highlighting (light panels in light theme, dark in dark) */
+.hljs-keyword, .hljs-built_in { color: #0550ae; font-weight: 500; }
+.hljs-type { color: #6639ba; }
+.hljs-string { color: #0a7a3c; }
+.hljs-number, .hljs-literal { color: #b35900; }
+.hljs-comment { color: #6e7781; font-style: italic; }
+.hljs-operator, .hljs-punctuation { color: #57606a; }
+.hljs-variable, .hljs-template-variable { color: #c2185b; }
+.hljs-title, .hljs-title.function_ { color: #8250df; }
+.hljs-symbol, .hljs-meta { color: #953800; }
+.dark .hljs-keyword, .dark .hljs-built_in { color: #7cc5ff; font-weight: 400; }
+.dark .hljs-type { color: #b5a8ff; }
+.dark .hljs-string { color: #9fe0a8; }
+.dark .hljs-number, .dark .hljs-literal { color: #f5b971; }
+.dark .hljs-comment { color: #77808d; }
+.dark .hljs-operator, .dark .hljs-punctuation { color: #c7ccd4; }
+.dark .hljs-variable, .dark .hljs-template-variable { color: #ff9eb1; }
+.dark .hljs-title, .dark .hljs-title.function_ { color: #f3e28a; }
+.dark .hljs-symbol, .dark .hljs-meta { color: #e2a8ff; }
+/* the hero showcase editor stays dark in both themes */
+.code-dark .hljs-keyword { color: #7cc5ff; }
+
+/* code-panel scrollbars: slim, matching the panel */
+.code-scroll { scrollbar-width: thin; scrollbar-color: var(--code-line) transparent; }
+.code-scroll::-webkit-scrollbar { height: 8px; }
+.code-scroll::-webkit-scrollbar-thumb { background: var(--code-muted); border-radius: 8px; opacity: .4; }
+.code-scroll::-webkit-scrollbar-track { background: transparent; }
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+/* ------------------------------------------------------------------ motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
+}
+
+@keyframes pulse-soft { 0%, 100% { opacity: 1 } 50% { opacity: .55 } }
+.animate-pulse-soft { animation: pulse-soft 1.6s ease-in-out infinite; }

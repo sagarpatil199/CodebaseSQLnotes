@@ -1,0 +1,8 @@
+{
+  "title": "Intermediate SQL",
+  "order": 3,
+  "introMarkdown": ":::note\nTables used in this module:\n:::\n\n| customers: customer_id | name |\n|---|---|\n| 1 | Alice |\n| 2 | Bob |\n| 3 | John |\n\n| orders: order_id | customer_id | product |\n|---|---|---|\n| 101 | 1 | Laptop |\n| 102 | 2 | Phone |\n| 103 | 4 | Tablet |\n\nNote: John (3) has no order, and order 103 belongs to customer 4, who does not exist in customers.",
+  "description": "Joins, set operators, aggregation and the three-valued logic of NULL.",
+  "icon": "git-merge",
+  "difficulty": "intermediate"
+}

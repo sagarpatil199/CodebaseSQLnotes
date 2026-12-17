@@ -1,0 +1,9 @@
+[
+  {
+    "id": "sql",
+    "title": "SQL & Databases",
+    "description": "From your first SELECT to window functions, transactions, data modeling and performance tuning — in PostgreSQL, SQL Server and Oracle.",
+    "icon": "database",
+    "accent": "#0F9D8A"
+  }
+]
